@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="900" viewBox="0 0 1180 900" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1180" height="900" fill="#ffffff"/>
+  <text x="28" y="34" font-size="20" font-weight="700" fill="#0f172a">Attack surface - Vidyanta Notice Board 0.4.0 (127.0.0.1:4871)</text>
+  <text x="28" y="56" font-size="12" fill="#475569">Entry points grouped by who can reach them. H-nn = hypothesis from the recon workbook. Routes marked "found only in the source" are not linked from any page.</text>
+
+  <!-- Anyone -->
+  <rect x="20" y="80" width="360" height="300" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="34" y="104" font-size="14" font-weight="700" fill="#1e3a8a">Anyone (no login)</text>
+  <g font-size="12" fill="#1e3a8a">
+    <text x="34" y="132">GET /  - notice list</text>
+    <text x="34" y="154">GET /notices/:id  - notice + comments</text>
+    <text x="34" y="176">GET /search?q=  - reflected input (H-07)</text>
+    <text x="34" y="198">GET /login, POST /login  - (H-13)</text>
+    <text x="34" y="220">GET /logout</text>
+    <text x="34" y="242">GET /files?name=  - file read (H-02)</text>
+    <text x="34" y="264">GET /style.css  - static file</text>
+    <text x="34" y="292" font-weight="700">Found only in the source:</text>
+    <text x="34" y="314">GET /api/notices/:id  - no auth, 500 on miss (H-10)</text>
+    <text x="34" y="336">GET /debug/config  - config leak (H-09)</text>
+    <text x="34" y="358">GET /go?to=  - open redirect (H-12)</text>
+  </g>
+
+  <!-- Logged in -->
+  <rect x="400" y="80" width="360" height="300" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="414" y="104" font-size="14" font-weight="700" fill="#064e3b">Any logged-in user (student, faculty, admin)</text>
+  <g font-size="12" fill="#064e3b">
+    <text x="414" y="132">POST /notices/:id/comments  - stored, unescaped (H-06)</text>
+    <text x="414" y="154">GET /api/me  - own profile</text>
+    <text x="414" y="176">GET /api/users/:id  - any id (H-05)</text>
+    <text x="414" y="198">PATCH /api/profile  - role in body (H-03)</text>
+    <text x="414" y="220">GET /admin/export  - no role check (H-04)</text>
+    <text x="414" y="242">Session cookie = base64(email), no flags (H-01, H-15)</text>
+    <text x="414" y="270" font-weight="700">Grouped by who can reach the route:</text>
+    <text x="414" y="292">the comment form is linked from a notice page;</text>
+    <text x="414" y="310">the other four routes are source-only</text>
+  </g>
+
+  <!-- Faculty/admin -->
+  <rect x="780" y="80" width="372" height="300" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="794" y="104" font-size="14" font-weight="700" fill="#78350f">Faculty or admin only</text>
+  <g font-size="12" fill="#78350f">
+    <text x="794" y="132">POST /notices  - title, body (JSON)</text>
+    <text x="794" y="154">  body rendered by markdown-lite 0.9.1 (H-08)</text>
+    <text x="794" y="176">  a javascript: link in the Markdown becomes a link</text>
+    <text x="794" y="204" font-weight="700">Admin account is reachable by forging the cookie</text>
+    <text x="794" y="224">(H-01): the role check on POST /notices and the</text>
+    <text x="794" y="242">admin email in /debug/config help an attacker.</text>
+    <text x="794" y="270" font-weight="700">Cross-cutting (all entry points)</text>
+    <text x="794" y="292">missing headers (H-14), CORS echo (H-11),</text>
+    <text x="794" y="310">session cookie without HttpOnly/SameSite (H-15)</text>
+  </g>
+
+  <!-- Data -->
+  <rect x="20" y="420" width="540" height="86" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="34" y="446" font-size="14" font-weight="700" fill="#0f172a">In-memory data (src/data.js)</text>
+  <text x="34" y="468" font-size="12" fill="#334155">users: 4 accounts (admin, faculty, 2 students) - password, email, phone</text>
+  <text x="34" y="488" font-size="12" fill="#334155">notices: 3 seeded + any posted - comments: 2 seeded + any posted</text>
+
+  <rect x="580" y="420" width="250" height="86" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="594" y="446" font-size="14" font-weight="700" fill="#0f172a">uploads/ folder</text>
+  <text x="594" y="468" font-size="12" fill="#334155">exam-rules.txt</text>
+  <text x="594" y="488" font-size="12" fill="#334155">timetable-dec.txt</text>
+
+  <rect x="850" y="420" width="302" height="86" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="864" y="446" font-size="14" font-weight="700" fill="#0f172a">Server process</text>
+  <text x="864" y="468" font-size="12" fill="#334155">env: SESSION_SECRET, DEBUG</text>
+  <text x="864" y="488" font-size="12" fill="#334155">source files, node_modules, cwd</text>
+
+  <!-- arrows -->
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M200 380 L200 418"/>
+    <path d="M240 380 L420 418"/>
+    <path d="M580 380 L700 418"/>
+    <path d="M560 380 L520 418"/>
+    <path d="M520 380 L960 418"/>
+  </g>
+
+  <!-- Findings preview -->
+  <rect x="20" y="540" width="1132" height="160" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="34" y="566" font-size="14" font-weight="700" fill="#7c2d12">Test-first hypotheses (priority 6 to 9) - what Task 3 will try, in this order</text>
+  <g font-size="12" fill="#7c2d12">
+    <text x="34" y="592">H-01 (9) forged session cookie -> admin      H-02 (9) /files name traversal      H-03 (6) PATCH role=admin</text>
+    <text x="34" y="614">H-04 (6) /admin/export no role check          H-06 (6) stored comment XSS          H-07 (6) reflected search XSS</text>
+    <text x="34" y="636">H-09 (6) /debug/config leak                   H-11 (6) CORS echo + credentials      H-13 (6) login: no limit, enumeration, password in log</text>
+  </g>
+  <text x="34" y="664" font-size="12" fill="#7c2d12">Test next (3 to 4): H-05 IDOR users, H-08 markdown javascript: link, H-10 stack trace, H-12 open redirect, H-14 headers, H-15 cookie flags</text>
+  <text x="34" y="686" font-size="11" fill="#7c2d12">Every safe test runs against http://127.0.0.1:4871 only, inside the rules-of-engagement window.</text>
+
+  <text x="20" y="740" font-size="13" font-weight="700" fill="#0f172a">Handling notes</text>
+  <g font-size="12" fill="#334155">
+    <text x="20" y="762">Data behind each entry point: notice pages and /search read notices; comment form writes comments; /files reads uploads/;</text>
+    <text x="20" y="780">the API routes read and write users (phone, role); /admin/export reads every user; /debug/config reads the process config.</text>
+    <text x="20" y="798">The two highest risks (H-01, H-02) are reachable without any account, one from the source only, one from a link in a notice.</text>
+    <text x="20" y="816">No route in the source reaches the network, runs shell commands or writes files other than the comment list.</text>
+    <text x="20" y="834">Counts from the workbook: 17 routes (8 source-only), 15 hypotheses, 10 header/cookie gaps, 1 service on 1 port.</text>
+  </g>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
+  </defs>
+</svg>

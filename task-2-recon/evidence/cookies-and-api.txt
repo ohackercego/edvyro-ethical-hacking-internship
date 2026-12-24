@@ -1,0 +1,55 @@
+=== POST /login (form, valid lab student)
+HTTP/1.1 302 Found
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Set-Cookie: session=<redacted>; Path=/
+Location: /
+Vary: Accept
+Content-Type: text/plain; charset=utf-8
+Content-Length: 23
+Date: Thu, 24 Dec 2026 00:07:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+=== POST /login (json, wrong password)
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+{"error":"Wrong password."}
+=== GET /api/me with the session cookie
+Keep-Alive: timeout=5
+
+{"error":"Please log in."}
+=== GET /api/me with forged admin cookie (base64 of admin email)
+cookie value: YWRtaW5AdmlkeWFudGEuZXhhbXBsZQ==
+{"id":1,"name":"Portal Admin","email":"admin@vidyanta.example","role":"admin"}
+=== GET /go?to=https://example.com
+HTTP/1.1 302 Found
+Location: https://example.com
+=== GET /debug/config
+{"sessionSecret":"change-me","debug":true,"adminEmail":"admin@vidyanta.example","uploads":"<lab-dir>/uploads","node":"v24.22.2","cwd":"<lab-dir>"}
+=== GET /api/notices/999 (error)
+HTTP/1.1 500 Internal Server Error
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Content-Type: text/plain; charset=utf-8
+Content-Length: 928
+ETag: W/"3a0-xRpn3dVLkT0xnHiJugCSPze2SnU"
+Date: Thu, 24 Dec 2026 00:07:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+TypeError: Cannot read properties of undefined (reading 'body')
+    at <lab-dir>/src/app.js:114:50
+    at Layer.handleRequest (<lab-dir>/node_modules/router/lib/layer.js:169:33)
+    at next (<lab-dir>/node_modules/router/lib/route.js:163:13)
+    at Route.dispatch (<lab-dir>/node_modules/router/lib/route.js:123:3)
+    at handle (<lab-dir>/node_modules/router/index.js:449:11)
+    at Layer.handleRequest (<lab-dir>/node_modules/router/lib/layer.js:169:33)
+    at <lab-dir>/node_modules/router/index.js:309:15
+    at param (<lab-dir>/node_modules/router/index.js:637:14)

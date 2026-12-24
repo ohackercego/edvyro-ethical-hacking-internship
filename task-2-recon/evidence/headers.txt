@@ -1,0 +1,85 @@
+=== GET /
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Content-Type: text/html; charset=utf-8
+Content-Length: 920
+ETag: W/"398-XlVjy2hkhYgsp0BeRTcnQo8sdaU"
+Date: Thu, 24 Dec 2026 00:07:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== GET /notices/1
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Content-Type: text/html; charset=utf-8
+Content-Length: 1222
+ETag: W/"4c6-ljkm/mQkhENmyRIAUbd8L9g6az4"
+Date: Thu, 24 Dec 2026 00:07:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== GET /notices/999
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Content-Type: text/html; charset=utf-8
+Content-Length: 696
+ETag: W/"2b8-7Zz5It/MEXY4jx0wcBxkBoPq1GA"
+Date: Thu, 24 Dec 2026 00:07:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== GET /api/me
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 26
+ETag: W/"1a-35Vn2IOPOTa6GWaiN/eDMRlcrms"
+Date: Thu, 24 Dec 2026 00:07:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== GET /nao-existe
+HTTP/1.1 404 Not Found
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Content-Security-Policy: default-src 'none'
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 149
+Date: Thu, 24 Dec 2026 00:07:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== GET /files?name=exam-rules.txt
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Content-Type: text/plain; charset=utf-8
+Content-Length: 341
+ETag: W/"155-valIph3lcN1qEnsUx4+/TefNhmQ"
+Date: Thu, 24 Dec 2026 00:07:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== GET /debug/config
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 192
+ETag: W/"c0-FacXs1aql7BkDwsmJQy9ifMhtSY"
+Date: Thu, 24 Dec 2026 00:07:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+

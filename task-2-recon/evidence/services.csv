@@ -1,0 +1,34 @@
+ip,hostname,port,protocol,state,service,product,version,extrainfo,scripts,host_scripts
+192.0.2.1,lab-gw.vidyalab.example,22,tcp,open,ssh,Dropbear sshd,2022.83,protocol 2.0,,
+192.0.2.1,lab-gw.vidyalab.example,53,tcp,open,domain,dnsmasq,2.90,,,
+192.0.2.1,lab-gw.vidyalab.example,80,tcp,open,http,lighttpd,1.4.73,,http-title: Lab router - Administration login,
+192.0.2.5,lab-web01.vidyalab.example,22,tcp,open,ssh,OpenSSH,9.6p1 Ubuntu 3ubuntu13.5,Ubuntu Linux; protocol 2.0,,
+192.0.2.5,lab-web01.vidyalab.example,80,tcp,open,http,nginx,1.24.0,Ubuntu,http-title: Did not follow redirect to https://lab-web01.vidyalab.example/,
+192.0.2.5,lab-web01.vidyalab.example,443,tcp,open,https,nginx,1.24.0,Ubuntu,http-title: VidyaLab course pages; ssl-cert: Subject: commonName=lab-web01.vidyalab.example,
+192.0.2.5,lab-web01.vidyalab.example,8080,tcp,open,http,Apache Tomcat,9.0.31,,http-title: Apache Tomcat/9.0.31,
+192.0.2.6,lab-db01.vidyalab.example,22,tcp,open,ssh,OpenSSH,9.6p1 Ubuntu 3ubuntu13.5,Ubuntu Linux; protocol 2.0,,
+192.0.2.6,lab-db01.vidyalab.example,3306,tcp,open,mysql,MySQL,8.0.36-0ubuntu0.24.04.1,,,
+192.0.2.6,lab-db01.vidyalab.example,6379,tcp,open,redis,Redis key-value store,7.2.4,,,
+192.0.2.7,lab-files01.vidyalab.example,21,tcp,open,ftp,vsftpd,3.0.5,,ftp-anon: Anonymous FTP login allowed (FTP code 230),smb2-security-mode: 3:1:1: Message signing enabled but not required
+192.0.2.7,lab-files01.vidyalab.example,22,tcp,open,ssh,OpenSSH,8.9p1 Ubuntu 3ubuntu0.10,Ubuntu Linux; protocol 2.0,,smb2-security-mode: 3:1:1: Message signing enabled but not required
+192.0.2.7,lab-files01.vidyalab.example,139,tcp,open,netbios-ssn,Samba smbd,4.6.2,,,smb2-security-mode: 3:1:1: Message signing enabled but not required
+192.0.2.7,lab-files01.vidyalab.example,445,tcp,open,netbios-ssn,Samba smbd,4.6.2,,,smb2-security-mode: 3:1:1: Message signing enabled but not required
+192.0.2.8,lab-ci01.vidyalab.example,22,tcp,open,ssh,OpenSSH,8.9p1 Ubuntu 3ubuntu0.10,Ubuntu Linux; protocol 2.0,,
+192.0.2.8,lab-ci01.vidyalab.example,8080,tcp,open,http,Jetty,10.0.13,,http-title: Dashboard [Jenkins]; http-server-header: Jetty(10.0.13),
+192.0.2.9,lab-win01.vidyalab.example,135,tcp,open,msrpc,Microsoft Windows RPC,,,,smb2-security-mode: 3:1:1: Message signing enabled but not required
+192.0.2.9,lab-win01.vidyalab.example,139,tcp,open,netbios-ssn,Microsoft Windows netbios-ssn,,,,smb2-security-mode: 3:1:1: Message signing enabled but not required
+192.0.2.9,lab-win01.vidyalab.example,445,tcp,open,microsoft-ds,,,,,smb2-security-mode: 3:1:1: Message signing enabled but not required
+192.0.2.9,lab-win01.vidyalab.example,3389,tcp,open,ms-wbt-server,Microsoft Terminal Services,,,rdp-ntlm-info: Target_Name: VIDYALAB,smb2-security-mode: 3:1:1: Message signing enabled but not required
+192.0.2.10,,80,tcp,open,http,Boa HTTPd,0.94.14rc21,,http-title: IPCam Live View,
+192.0.2.10,,554,tcp,open,rtsp,,,,,
+192.0.2.11,lab-mon01.vidyalab.example,22,tcp,open,ssh,OpenSSH,9.6p1 Ubuntu 3ubuntu13.5,Ubuntu Linux; protocol 2.0,,
+192.0.2.11,lab-mon01.vidyalab.example,3000,tcp,open,http,Grafana http,,,http-title: Grafana; http-robots.txt: 1 disallowed entry,
+192.0.2.11,lab-mon01.vidyalab.example,9090,tcp,open,http,Golang net/http server,,,http-title: Prometheus Time Series Collection and Processing Server,
+192.0.2.12,lab-print01.vidyalab.example,80,tcp,open,http,,,,http-title: Printer status,
+192.0.2.12,lab-print01.vidyalab.example,631,tcp,open,ipp,CUPS,2.4,,http-title: Home - CUPS 2.4.7,
+192.0.2.12,lab-print01.vidyalab.example,9100,tcp,open,jetdirect,,,,,
+192.0.2.14,lab-dev02.vidyalab.example,22,tcp,open,ssh,OpenSSH,7.4,protocol 2.0,,
+192.0.2.14,lab-dev02.vidyalab.example,111,tcp,open,rpcbind,,2-4,RPC #100000,,
+192.0.2.14,lab-dev02.vidyalab.example,2049,tcp,open,nfs_acl,,3,RPC #100227,,
+192.0.2.20,exam-srv.vidyalab.example,22,tcp,open,ssh,OpenSSH,9.6p1 Ubuntu 3ubuntu13.5,Ubuntu Linux; protocol 2.0,,
+192.0.2.20,exam-srv.vidyalab.example,443,tcp,open,https,nginx,1.24.0,Ubuntu,http-title: Examination portal,

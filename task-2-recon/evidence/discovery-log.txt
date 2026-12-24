@@ -1,0 +1,72 @@
+Discovery log - black-box crawl of http://127.0.0.1:4871 (24 Dec 2026)
+Only links and forms present in the HTML served to a stranger / to a lab student.
+
+--- stranger (no cookie) ---
+GET /
+   action="/search"
+   href="/"
+   href="/login"
+   href="/notices/1"
+   href="/notices/2"
+   href="/notices/3"
+   href="/style.css"
+GET /notices/1
+   action="/search"
+   href="/"
+   href="/files?name=timetable-dec.txt"
+   href="/login"
+   href="/style.css"
+GET /notices/2
+   action="/search"
+   href="/"
+   href="/login"
+   href="/style.css"
+GET /notices/3
+   action="/search"
+   href="/"
+   href="/files?name=exam-rules.txt"
+   href="/login"
+   href="/style.css"
+GET /search?q=exam
+   action="/search"
+   href="/"
+   href="/login"
+   href="/notices/1"
+   href="/notices/2"
+   href="/notices/3"
+   href="/style.css"
+GET /login
+   action="/login"
+   action="/search"
+   href="/"
+   href="/login"
+   href="/style.css"
+
+--- logged in as rohan.das@vidyanta.example (student) ---
+GET /
+   action="/search"
+   href="/"
+   href="/logout"
+   href="/notices/1"
+   href="/notices/2"
+   href="/notices/3"
+   href="/style.css"
+GET /notices/1
+   action="/notices/1/comments"
+   action="/search"
+   href="/"
+   href="/files?name=timetable-dec.txt"
+   href="/logout"
+   href="/style.css"
+
+--- link targets mentioned inside notices ---
+/files?name=timetable-dec.txt
+/files?name=exam-rules.txt
+
+--- /files?name=exam-rules.txt (first 3 lines) ---
+Exam rules (fictional)
+
+1. Phones, smart watches and notes stay in your bag at the front of the room.
+
+--- /search?q=timetable (result page text) ---
+<p>1 result(s) for <b>timetable</b>

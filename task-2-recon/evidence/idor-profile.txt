@@ -1,0 +1,15 @@
+=== GET /api/me with the session cookie from the login above
+{"id":3,"name":"Rohan Das","email":"rohan.das@vidyanta.example","role":"student"}
+=== GET /api/users/1 with the same student cookie (IDOR check)
+{"id":1,"name":"Portal Admin","email":"admin@vidyanta.example","role":"admin","phone":"+91 01234 50001"}
+=== GET /api/users/3 with the same student cookie
+{"id":3,"name":"Rohan Das","email":"rohan.das@vidyanta.example","role":"student","phone":"+91 01234 50003"}
+=== GET /admin/export with the student cookie (first 3 lines)
+id,name,email,role,phone
+1,Portal Admin,admin@vidyanta.example,admin,+91 01234 50001
+2,Meera Iyer,meera.iyer@vidyanta.example,faculty,+91 01234 50002
+
+=== PATCH /api/profile with the student cookie -> role admin
+{"id":3,"name":"Rohan Das","role":"admin","phone":"0000000000"}
+=== GET /api/me after the PATCH
+{"id":3,"name":"Rohan Das","email":"rohan.das@vidyanta.example","role":"admin"}
