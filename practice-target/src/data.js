@@ -2,7 +2,9 @@
 // Seed data for the Vidyanta Notice Board. Every person, number and notice is fictional.
 // The phone numbers start with 0 after +91, so they cannot belong to anyone.
 const users = [
-  { id: 1, email: 'admin@vidyanta.example', name: 'Portal Admin', role: 'admin', password: 'admin123', phone: '+91 01234 50001' },
+  // The admin password is not shipped: set it at install time (an empty value never matches), and the old
+  // demo default 'admin123' is refused by the app (F-15).
+  { id: 1, email: 'admin@vidyanta.example', name: 'Portal Admin', role: 'admin', password: '', phone: '+91 01234 50001' },
   { id: 2, email: 'meera.iyer@vidyanta.example', name: 'Meera Iyer', role: 'faculty', password: 'Faculty-lab-2026', phone: '+91 01234 50002' },
   { id: 3, email: 'rohan.das@vidyanta.example', name: 'Rohan Das', role: 'student', password: 'Student-lab-2026', phone: '+91 01234 50003' },
   { id: 4, email: 'fatima.shaikh@vidyanta.example', name: 'Fatima Shaikh', role: 'student', password: 'Student-lab-2027', phone: '+91 01234 50004' },

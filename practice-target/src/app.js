@@ -12,6 +12,8 @@ const config = {
   sessionSecret: process.env.SESSION_SECRET || 'change-me',
   debug: process.env.DEBUG !== 'false',
   adminEmail: 'admin@vidyanta.example',
+  // Documented defaults from old demo copies: never allowed to log in.
+  defaultPasswords: ['admin123', 'password', 'change-me'],
   uploads: UPLOADS,
 };
 
@@ -115,7 +117,8 @@ function createApp(options = {}) {
     };
     // One message for both cases, so the answer cannot be used to find accounts.
     const user = db.users.find((u) => u.email === email);
-    if (!user || user.password !== password) return fail('Invalid email or password.');
+    const isDefault = user && config.defaultPasswords.includes(String(user.password));
+    if (!user || isDefault || user.password !== password) return fail('Invalid email or password.');
     failedLogins.delete(throttleKey);
     const id = crypto.randomBytes(32).toString('hex');
     sessions.set(id, { userId: user.id, expires: Date.now() + SESSION_TTL_MS });
