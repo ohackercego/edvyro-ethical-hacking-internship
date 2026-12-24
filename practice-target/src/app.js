@@ -166,6 +166,7 @@ function createApp(options = {}) {
   });
 
   app.get('/admin/export', requireLogin, (req, res) => {
+    if (req.user.role !== 'admin') return res.status(403).json({ error: 'Only an admin can export the user list.' });
     const rows = db.users.map((u) => [u.id, u.name, u.email, u.role, u.phone].join(','));
     res.type('text/csv').send(['id,name,email,role,phone', ...rows].join('\n') + '\n');
   });
