@@ -110,7 +110,7 @@ function createApp(options = {}) {
   const FAILURE_WINDOW_MS = 15 * 60 * 1000;
 
   app.post('/login', (req, res) => {
-    log('login attempt', req.body);
+    log('login_attempt', { email: String(req.body.email || '').slice(0, 120), ip: req.ip });
     const { email, password } = req.body;
     const wantsJson = req.is('application/json');
     const throttleKey = String(email || '').toLowerCase() + '|' + (req.ip || '');
@@ -123,12 +123,14 @@ function createApp(options = {}) {
       current.count += 1;
       current.until = Date.now() + FAILURE_WINDOW_MS;
       failedLogins.set(throttleKey, current);
+      log('login_failed', { email: String(email || '').slice(0, 120), ip: req.ip });
       return wantsJson ? res.status(401).json({ error: message }) : res.status(401).send(views.login(message, null));
     };
     // One message for both cases, so the answer cannot be used to find accounts.
     const user = db.users.find((u) => u.email === email);
     const isDefault = user && config.defaultPasswords.includes(String(user.password));
     if (!user || isDefault || user.password !== password) return fail('Invalid email or password.');
+    log('login_success', { userId: user.id, ip: req.ip });
     failedLogins.delete(throttleKey);
     const id = crypto.randomBytes(32).toString('hex');
     sessions.set(id, { userId: user.id, expires: Date.now() + SESSION_TTL_MS });
