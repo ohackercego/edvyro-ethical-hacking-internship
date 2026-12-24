@@ -167,7 +167,11 @@ function createApp(options = {}) {
     res.type('text/csv').send(['id,name,email,role,phone', ...rows].join('\n') + '\n');
   });
 
-  app.get('/go', (req, res) => res.redirect(String(req.query.to || '/')));
+  app.get('/go', (req, res) => {
+    const to = String(req.query.to || '/');
+    if (!to.startsWith('/') || to.startsWith('//')) return res.status(400).json({ error: 'Only links on this site are allowed.' });
+    return res.redirect(to);
+  });
 
   // The details go to the server log; the client gets a short message.
   app.use((err, req, res, next) => {
