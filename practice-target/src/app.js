@@ -27,13 +27,6 @@ function createApp(options = {}) {
   app.use(express.urlencoded({ extended: false }));
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
-  // Lets the planned mobile app call the API from anywhere.
-  app.use((req, res, next) => {
-    res.set('Access-Control-Allow-Origin', req.headers.origin || '*');
-    res.set('Access-Control-Allow-Credentials', 'true');
-    next();
-  });
-
   // Session ids are random and live on the server; the cookie carries only the id.
   const sessions = new Map();
   const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
