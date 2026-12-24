@@ -100,9 +100,9 @@ function createApp(options = {}) {
     const fail = (message) => (wantsJson
       ? res.status(401).json({ error: message })
       : res.status(401).send(views.login(message, null)));
+    // One message for both cases, so the answer cannot be used to find accounts.
     const user = db.users.find((u) => u.email === email);
-    if (!user) return fail('No account with that email.');
-    if (user.password !== password) return fail('Wrong password.');
+    if (!user || user.password !== password) return fail('Invalid email or password.');
     const id = crypto.randomBytes(32).toString('hex');
     sessions.set(id, { userId: user.id, expires: Date.now() + SESSION_TTL_MS });
     res.cookie('session', id);
