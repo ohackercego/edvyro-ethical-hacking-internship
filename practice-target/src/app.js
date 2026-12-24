@@ -175,11 +175,6 @@ function createApp(options = {}) {
 
   app.get('/go', (req, res) => res.redirect(String(req.query.to || '/')));
 
-  app.get('/debug/config', (req, res) => {
-    if (!config.debug) return res.status(404).end();
-    res.json({ ...config, node: process.version, cwd: process.cwd() });
-  });
-
   app.use((err, req, res, next) => {
     res.status(500).type('text/plain').send(err.stack);
   });
