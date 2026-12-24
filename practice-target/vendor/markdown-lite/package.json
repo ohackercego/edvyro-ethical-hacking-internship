@@ -1,0 +1,7 @@
+{
+  "name": "markdown-lite",
+  "version": "0.9.1",
+  "description": "A tiny Markdown subset. Fictional library made for an EdVyro lab.",
+  "main": "index.js",
+  "license": "MIT"
+}

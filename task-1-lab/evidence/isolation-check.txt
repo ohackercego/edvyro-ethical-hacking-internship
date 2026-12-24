@@ -1,0 +1,27 @@
+Isolation check, 2026-12-24T00:02:58.702Z
+Ports: 4871
+This computer's network addresses (public ip and interface names redacted; private docker bridge addresses kept): <host-ip-redacted>, <host-ipv6-redacted>, 172.18.0.1, 172.20.0.1, 172.30.0.1, 172.17.0.1, 172.22.0.1, 172.27.0.1, 192.168.208.1, 172.25.0.1, 192.168.48.1, 172.19.0.1, 172.31.0.1, 172.23.0.1, 172.29.0.1, 172.26.0.1, 192.168.0.1, 192.168.80.1, 192.168.64.1, 192.168.32.1
+
+PASS  127.0.0.1:4871 answers (the lab is running)
+PASS  <host-ip-redacted>:4871 refused on "iface-1"
+PASS  [<host-ipv6-redacted>]:4871 refused on "iface-1"
+PASS  172.18.0.1:4871 refused on "iface-2"
+PASS  172.20.0.1:4871 refused on "iface-3"
+PASS  172.30.0.1:4871 refused on "iface-4"
+PASS  172.17.0.1:4871 refused on "iface-5"
+PASS  172.22.0.1:4871 refused on "iface-6"
+PASS  172.27.0.1:4871 refused on "iface-7"
+PASS  192.168.208.1:4871 refused on "iface-8"
+PASS  172.25.0.1:4871 refused on "iface-9"
+PASS  192.168.48.1:4871 refused on "iface-10"
+PASS  172.19.0.1:4871 refused on "iface-11"
+PASS  172.31.0.1:4871 refused on "iface-12"
+PASS  172.23.0.1:4871 refused on "iface-13"
+PASS  172.29.0.1:4871 refused on "iface-14"
+PASS  172.26.0.1:4871 refused on "iface-15"
+PASS  192.168.0.1:4871 refused on "iface-16"
+PASS  192.168.80.1:4871 refused on "iface-17"
+PASS  192.168.64.1:4871 refused on "iface-18"
+PASS  192.168.32.1:4871 refused on "iface-19"
+
+All checks passed: the lab answers only on this computer.

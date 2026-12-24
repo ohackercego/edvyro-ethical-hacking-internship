@@ -1,0 +1,9 @@
+Host firewall status, 24 December 2026 (Debian 13, nftables active)
+
+$ iptables -L INPUT -n | head -2
+Chain INPUT (policy DROP)
+target     prot opt source               destination         
+
+Reading: the INPUT chain default policy is DROP, so anything not explicitly allowed
+(including 4871) is refused even before the loopback-only bind is considered.
+The lab port 4871 is not in any ACCEPT rule.

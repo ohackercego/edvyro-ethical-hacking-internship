@@ -1,0 +1,10 @@
+Mid-semester exam timetable, December 2026 (fictional)
+
+Day        Date     Paper                     Time    Room
+Monday     7 Dec    Data Structures           10:00   204 (old block)
+Tuesday    8 Dec    Discrete Mathematics      10:00   204 (old block)
+Wednesday  9 Dec    Database Systems          14:00   112 (main block)
+Thursday   10 Dec   Computer Networks         10:00   118 (main block)
+Friday     11 Dec   Technical Writing         14:00   Hall B
+
+Bring your ID card. Arrive 15 minutes early.

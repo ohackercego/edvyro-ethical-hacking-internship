@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f2;color:#1f1d1a;font:16px/1.6 Georgia,"Times New Roman",serif}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:14px clamp(14px,4vw,40px);background:#1f3a2f;color:#f3efe3}
+header a{color:#f3efe3}
+.brand{font-weight:700;font-size:1.15rem;text-decoration:none}
+.search{display:flex;gap:6px}
+.search input{padding:7px 10px;border:0;border-radius:6px;min-width:200px;font:inherit}
+button{padding:7px 13px;border:0;border-radius:6px;background:#c9a227;color:#1f1d1a;font:inherit;font-weight:700;cursor:pointer}
+main{width:min(780px,calc(100% - 28px));margin:28px auto 48px;background:#fff;border:1px solid #e3ddcc;border-radius:12px;padding:clamp(18px,4vw,36px)}
+h1{line-height:1.15;margin-top:0}
+time{color:#6b6457;font-size:.9rem;margin-left:6px}
+.notices li,.comments li{margin:10px 0}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,textarea{width:100%;padding:8px 10px;border:1px solid #cfc7b2;border-radius:6px;font:inherit}
+form button{margin-top:12px}
+.error{color:#9b1c1c;font-weight:700}
+footer{text-align:center;color:#6b6457;font-size:.85rem;padding:0 16px 32px}

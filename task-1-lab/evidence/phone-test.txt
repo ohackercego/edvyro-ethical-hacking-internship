@@ -1,0 +1,22 @@
+External reachability probe (substitute for the phone test)
+Date: 24 December 2026, 00:05 UTC
+Target: http://<host-ip-redacted>:4871 (the lab port on the host's public address)
+
+1) Local request to the public address from the host itself:
+   curl http://<host-ip-redacted>:4871/
+   -> curl: (7) Failed to connect ... Could not connect to server
+   (exit code 7 - connection refused, because the target only binds 127.0.0.1)
+
+2) Probe from three independent nodes outside the network (check-host.net TCP check):
+   request: https://check-host.net/check-tcp?host=<host-ip-redacted>:4871&max_nodes=3
+   md1.node.check-host.net (Moldova) -> Connection timed out
+   se1.node.check-host.net (Sweden)  -> Connection timed out
+   us5.node.check-host.net (USA)     -> Connection timed out
+   Report: https://check-host.net/check-report/62a6c011k21c
+
+3) Browser screenshot of the refused connection: evidence/phone-test.png
+   (Chromium error page, address line redacted)
+
+Result: the lab is not reachable from outside the machine; PASS.
+Note: a physical phone on the same Wi-Fi was not available for this session, so the same
+check was made from the host's public address and from three external probe nodes.

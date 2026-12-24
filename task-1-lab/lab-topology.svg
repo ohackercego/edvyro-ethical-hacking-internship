@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620" font-family="Helvetica, Arial, sans-serif">
+  <rect width="980" height="620" fill="#f8fafc"/>
+  <text x="30" y="34" font-size="20" font-weight="700" fill="#0f172a">Lab topology - Vidyanta Notice Board (isolated practice lab)</text>
+  <text x="30" y="56" font-size="13" fill="#475569">All traffic stays on 127.0.0.1. Nothing outside this boundary can reach the target.</text>
+
+  <rect x="20" y="78" width="940" height="420" rx="14" fill="#ffffff" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="36" y="102" font-size="14" font-weight="700" fill="#0369a1">ISOLATION BOUNDARY - host computer, loopback only</text>
+
+  <rect x="50" y="130" width="250" height="130" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="66" y="156" font-size="14" font-weight="700" fill="#0c4a6e">Tester - browser</text>
+  <text x="66" y="178" font-size="12" fill="#0c4a6e">Chromium (fresh "Lab" profile)</text>
+  <text x="66" y="196" font-size="12" fill="#0c4a6e">no sync / saved passwords / extensions</text>
+  <text x="66" y="222" font-size="12" fill="#0c4a6e">Tools: browser, curl, nmap -sV -p 4871</text>
+  <text x="66" y="240" font-size="12" fill="#0c4a6e">target of every request: 127.0.0.1</text>
+
+  <rect x="380" y="130" width="260" height="130" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="396" y="156" font-size="14" font-weight="700" fill="#14532d">Vidyanta Notice Board 0.4.0</text>
+  <text x="396" y="178" font-size="12" fill="#14532d">Node.js 24.22.2 + Express</text>
+  <text x="396" y="196" font-size="12" fill="#14532d">listens on 127.0.0.1:4871 only</text>
+  <text x="396" y="214" font-size="12" fill="#14532d">server.js binds to loopback</text>
+  <text x="396" y="238" font-size="12" fill="#14532d">data in memory, reset on restart</text>
+
+  <rect x="700" y="130" width="236" height="130" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="716" y="156" font-size="14" font-weight="700" fill="#0f172a">In-memory lab data</text>
+  <text x="716" y="178" font-size="12" fill="#334155">notices, comments, users</text>
+  <text x="716" y="196" font-size="12" fill="#334155">fictional accounts only</text>
+  <text x="716" y="214" font-size="12" fill="#334155">@vidyanta.example</text>
+  <text x="716" y="238" font-size="12" fill="#334155">baseline.json = clean snapshot</text>
+
+  <line x1="300" y1="195" x2="378" y2="195" stroke="#0284c7" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="308" y="186" font-size="11" fill="#0369a1">http://127.0.0.1:4871</text>
+  <line x1="642" y1="195" x2="698" y2="195" stroke="#64748b" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="50" y="300" width="420" height="170" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="68" y="326" font-size="13" font-weight="700" fill="#713f12">Isolation controls and checks</text>
+  <text x="68" y="350" font-size="12" fill="#713f12">I-01  ss -tlnp: only 127.0.0.1:4871 LISTEN</text>
+  <text x="68" y="370" font-size="12" fill="#713f12">I-02  check-isolation.js 4871: all lines PASS</text>
+  <text x="68" y="390" font-size="12" fill="#713f12">I-03  external probe: connection timed out / refused</text>
+  <text x="68" y="410" font-size="12" fill="#713f12">I-06  host firewall INPUT policy DROP</text>
+  <text x="68" y="430" font-size="12" fill="#713f12">I-07  separate browser profile for the lab</text>
+  <text x="68" y="450" font-size="12" fill="#713f12">I-10  baseline.json saved before first test</text>
+
+  <rect x="510" y="300" width="430" height="170" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="528" y="326" font-size="13" font-weight="700" fill="#7f1d1d">Outside the boundary (blocked)</text>
+  <text x="528" y="350" font-size="12" fill="#7f1d1d">Phone / other device on the same network</text>
+  <text x="528" y="370" font-size="12" fill="#7f1d1d">Internet: host public address :4871 - refused</text>
+  <text x="528" y="390" font-size="12" fill="#7f1d1d">No Docker publish, no VM port forward</text>
+  <text x="528" y="410" font-size="12" fill="#7f1d1d">No public deployment - lab only</text>
+  <text x="528" y="438" font-size="12" font-weight="700" fill="#7f1d1d">Out of scope: every other host, including college networks</text>
+
+  <text x="30" y="535" font-size="13" font-weight="700" fill="#0f172a">Data flow</text>
+  <text x="30" y="558" font-size="12" fill="#334155">Tester browser -&gt; 127.0.0.1:4871 (Express app) -&gt; in-memory seed data (src/data.js)</text>
+  <text x="30" y="578" font-size="12" fill="#334155">Evidence: task-1-lab/evidence/* - baseline: task-1-lab/baseline.json (17 files, SHA-256)</text>
+  <text x="30" y="600" font-size="11" fill="#64748b">Fictional practice material only. Target supplied by EdVyro Ethical Hacking track.</text>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+  </defs>
+</svg>
