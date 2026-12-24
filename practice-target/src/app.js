@@ -134,7 +134,9 @@ function createApp(options = {}) {
   });
 
   app.get('/api/users/:id', requireLogin, (req, res) => {
-    const user = db.users.find((u) => u.id === Number(req.params.id));
+    const id = Number(req.params.id);
+    if (req.user.role !== 'admin' && req.user.id !== id) return res.status(403).json({ error: 'You can only read your own record.' });
+    const user = db.users.find((u) => u.id === id);
     if (!user) return res.status(404).json({ error: 'No such user.' });
     res.json({ id: user.id, name: user.name, email: user.email, role: user.role, phone: user.phone });
   });
