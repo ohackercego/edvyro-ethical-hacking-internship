@@ -29,6 +29,16 @@ function createApp(options = {}) {
   app.use(express.urlencoded({ extended: false }));
   app.use(express.static(path.join(__dirname, '..', 'public')));
 
+  // Security headers; Express's banner is switched off.
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    res.set('Content-Security-Policy', "default-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'");
+    res.set('X-Content-Type-Options', 'nosniff');
+    res.set('X-Frame-Options', 'DENY');
+    res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
   // Session ids are random and live on the server; the cookie carries only the id.
   const sessions = new Map();
   const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
