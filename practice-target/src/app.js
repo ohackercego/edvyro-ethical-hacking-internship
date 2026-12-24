@@ -140,7 +140,11 @@ function createApp(options = {}) {
   });
 
   app.patch('/api/profile', requireLogin, (req, res) => {
-    Object.assign(req.user, req.body);
+    // Only the two fields an account owner may change; role, id and email are not copied from the body.
+    const next = {};
+    if (typeof req.body.name === 'string' && req.body.name.trim()) next.name = req.body.name.trim().slice(0, 80);
+    if (typeof req.body.phone === 'string' && req.body.phone.trim()) next.phone = req.body.phone.trim().slice(0, 30);
+    Object.assign(req.user, next);
     const { id, name, role, phone } = req.user;
     res.json({ id, name, role, phone });
   });

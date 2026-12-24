@@ -58,7 +58,7 @@ test('F-03: PATCH /api/profile does not let a student change their role', async 
   const { req, loginAs } = await start(t);
   const cookie = await loginAs('student.test@example.com', 'Student-test-only-1');
   const res = await req('/api/profile', { method: 'PATCH', headers: { ...JSON_HEADERS, cookie }, body: JSON.stringify({ role: 'admin', phone: '+91 01234 59003' }) });
-  const body = res.text ? await res.text() : '';
+  const body = res.text;
   assert.ok(res.status === 400 || res.status === 403 || !/admin/.test(body), `role change accepted: ${body}`);
 });
 
