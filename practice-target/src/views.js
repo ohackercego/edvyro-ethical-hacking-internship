@@ -35,7 +35,7 @@ exports.home = (notices, user) => page('Notices', `<h1>Notices</h1>${list(notice
 exports.notice = (notice, comments, users, user) => {
   const items = comments.map((c) => {
     const author = users[c.author] ? users[c.author].name : 'Unknown';
-    return `<li><strong>${esc(author)}</strong> <time>${esc(c.created)}</time><p>${c.text}</p></li>`;
+    return `<li><strong>${esc(author)}</strong> <time>${esc(c.created)}</time><p>${esc(c.text)}</p></li>`;
   }).join('');
   const form = user
     ? `<form method="post" action="/notices/${notice.id}/comments"><label for="text">Add a comment</label>
