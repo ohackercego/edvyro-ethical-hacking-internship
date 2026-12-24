@@ -1,0 +1,26 @@
+✔ F-01: a hand-made cookie for another account is not accepted (114.46849ms)
+✔ F-02: /files refuses names that leave the uploads folder (19.363122ms)
+✔ F-03: PATCH /api/profile does not let a student change their role (40.46888ms)
+✔ F-04: a student cannot download the admin export (36.179013ms)
+✔ F-05: /api/users/:id does not return another account to a student (21.196623ms)
+✔ F-06: comment text is escaped when it is shown (26.385458ms)
+✔ F-07: /search escapes the q parameter (10.05502ms)
+✔ F-08: a notice cannot carry a javascript: link (12.988091ms)
+✔ F-09: /debug/config is not exposed (17.496507ms)
+✔ F-10: a missing notice id gives a short 404 without a stack trace (9.06125ms)
+✔ F-11: CORS does not echo an arbitrary Origin with credentials (13.875835ms)
+✔ F-12: /go only redirects to local paths (8.475846ms)
+✔ F-13: login says the same thing for an unknown email and a wrong password (16.121236ms)
+✔ F-14: failed logins are limited (29.812678ms)
+✔ F-15: the documented default admin password no longer works (6.735704ms)
+✔ F-16: the session cookie is HttpOnly and SameSite (14.809628ms)
+✔ F-17: responses carry the security headers and no framework banner (5.696509ms)
+✔ F-18: the server log never contains the submitted password (10.267847ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 666.041242

@@ -1,0 +1,18 @@
+✔ the home page lists the notices (109.95421ms)
+✔ a wrong password is refused (34.639386ms)
+✔ a logged-in student sees their own account (37.926529ms)
+✔ a student can comment on a notice (23.310873ms)
+✔ search finds notices by title (10.945829ms)
+✔ files in the uploads folder can be opened (13.731398ms)
+✔ a student can update their own phone number (16.624664ms)
+✔ faculty can post a notice (26.156988ms)
+✔ an admin can export the user list (15.226799ms)
+✔ links to pages on this site still redirect (7.67047ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 522.257811
