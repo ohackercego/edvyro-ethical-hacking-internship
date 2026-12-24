@@ -130,6 +130,7 @@ function createApp(options = {}) {
 
   app.get('/api/notices/:id', (req, res) => {
     const notice = db.notices.find((n) => n.id === Number(req.params.id));
+    if (!notice) return res.status(404).json({ error: 'Notice not found.' });
     res.json({ ...notice, html: md.render(notice.body) });
   });
 
@@ -175,8 +176,10 @@ function createApp(options = {}) {
 
   app.get('/go', (req, res) => res.redirect(String(req.query.to || '/')));
 
+  // The details go to the server log; the client gets a short message.
   app.use((err, req, res, next) => {
-    res.status(500).type('text/plain').send(err.stack);
+    log('unhandled_error', { message: err && err.message });
+    res.status(500).type('text/plain').send('Something went wrong.');
   });
 
   return app;
