@@ -1,0 +1,5 @@
+F-12 - /go redirects to any address (card ACC-4)
+
+curl -I 'http://127.0.0.1:4871/go?to=https://example.com' (not followed)
+HTTP/1.1 302 Found
+Location: https://example.com

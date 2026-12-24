@@ -1,0 +1,9 @@
+F-08 - markdown-lite 0.9.1 keeps javascript: links (card INP-4)
+
+Note: the card's example javascript:void(0) does not render because the 0.9.1 link regex stops at the first ')'.
+A javascript: link without brackets does render, so the weakness is confirmed.
+
+As faculty meera.iyer: POST /notices body 'A [harmless link](javascript:document.title=1) in a notice.'
+GET /api/notices/8 -> html contains:
+  <a href=\"javascript:document.title=1\">harmless link</a>
+The link only sets the page title; it runs no code unless clicked, and the notice was removed by restarting the target.

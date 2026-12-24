@@ -1,0 +1,24 @@
+{
+  "folder": "repo/practice-target",
+  "saved": "2026-12-24T00:16:04.578Z",
+  "files": {
+    ".env.example": "9fd68238b652ad4b02cca251f222f5e23ce07ac8dc05ed6aa147821b03fd5540",
+    ".gitignore": "4ad2dd72b5b8511335b75e7b4dac1a8c92c576a7735f1e275b58c26ef1a1bef2",
+    "README.md": "3b8c2a5a248eeab027da853bb929c53fddf6e8df3358e7c4a1d66560624302d2",
+    "package-lock.json": "b1dd50029b2f33c1f09b1c604d82785ad051a1eb001bcd2b59f5ec094f1c96f4",
+    "package.json": "ee3c344565c393e270c51b5f297564af560c96e60b3d6434528a767c5c07d766",
+    "public/style.css": "9389ec52af186abaa198943289bafedb68976e6360725de61973e0ffd0ef40e1",
+    "server.js": "67c2ec333b36a3a752d42750cdcdb963c5b2f622ee909828470aab39740d5953",
+    "src/app.js": "b17d88ebbfacddfefc5ac3cdbba11b50ef2b9b6a7585b35f6c06bbe5b86f6b9f",
+    "src/data.js": "f023ae0221e7ef09b87656d6e5cf48d0b649ea63c7ad44821a6e965ff4c64928",
+    "src/views.js": "e0cf8f4d97e079f8ba4e36fa689c5d80608f2b6cc21bc645dcce7a8564c3dcfd",
+    "test/proofs.test.js": "b371dc7059de5f65038c6a5ac63698a878786095d22277366b7d734b36a18470",
+    "test/retest.example.test.js": "e81d5e12be60255d38a8b96dc0fdfa39431d2441f9c45f285fe5bd2fb3507727",
+    "test/smoke.test.js": "654e1ac53a2413469152dc6333bc164b3bba01ba32520cc3b4485f3e3d9a189e",
+    "uploads/exam-rules.txt": "5ab617a4f090e438969a1cf13091025553cdb28d49152edaeb2814991371fa0b",
+    "uploads/timetable-dec.txt": "cff3fc3ea71c9caa2e99b077097bc31533d8b98ebca9fe91f9e07a87f973bd91",
+    "vendor/markdown-lite/CHANGELOG.md": "cf17fd734f2dfbea58e7a78facc1d606c392120f6354d282f51995f9548d9839",
+    "vendor/markdown-lite/index.js": "f9fa06dd7b547a4692bd85c6c148540909a1372c73107e60a2b80ae00ac6b8b2",
+    "vendor/markdown-lite/package.json": "643a98edaf6468b1e76a1330b38e9c31d6fbcf217bd479bb0227ef58bd3b102a"
+  }
+}

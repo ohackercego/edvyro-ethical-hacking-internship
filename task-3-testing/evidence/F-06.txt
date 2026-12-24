@@ -1,0 +1,6 @@
+F-06 - comment text is stored and printed unescaped (card INP-2)
+
+As student rohan.das: POST /notices/2/comments  text=marker <b>edvyro-test</b> end
+Then GET /notices/2 as a stranger. The HTML contains:
+  <p>marker <b>edvyro-test</b> end</p>
+The marker is a harmless <b> tag, no script. Comment removed by restarting the target.

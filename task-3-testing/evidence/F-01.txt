@@ -1,0 +1,6 @@
+F-01 - session cookie is base64(email), no signature (card AUTH-5)
+
+1) Own cookie from POST /login (cut): session=cm9o...ZS5l -> decodes to rohan.das@vidyanta.example
+2) Hand-made cookie for the admin account: session=<base64 of admin email>
+   GET /api/me with that cookie -> {"id":1,"name":"Portal Admin","email":"admin@vidyanta.example","role":"admin"}
+   (email field is the seeded admin account; value is the whole proof needed)

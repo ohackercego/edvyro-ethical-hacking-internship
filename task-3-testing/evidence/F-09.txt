@@ -1,0 +1,5 @@
+F-09 - /debug/config leaks configuration to anyone (card HDR-3)
+
+GET /debug/config, no login -> 200
+Fields: sessionSecret, debug, adminEmail, uploads, node, cwd, sessionSecret_note
+Values: {"sessionSecret": "<redacted>", "debug": true, "adminEmail": "admin@vidyanta.example", "uploads": "<redacted>", "node": "v24.22.2", "cwd": "<redacted>", "sessionSecret_note": "default value from .env.example, not a real secret"}

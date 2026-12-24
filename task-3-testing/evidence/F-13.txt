@@ -1,0 +1,6 @@
+F-13 - login answers reveal whether an account exists (card AUTH-1)
+
+A) POST /login JSON, unknown address no.such.user@example.com:
+   HTTP/1.1 401 Unauthorized  {"error":"No account with that email."}
+B) POST /login JSON, existing rohan.das@vidyanta.example, wrong password:
+   HTTP/1.1 401 Unauthorized  {"error":"Wrong password."}

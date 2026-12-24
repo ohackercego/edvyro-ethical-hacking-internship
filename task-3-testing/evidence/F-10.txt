@@ -1,0 +1,8 @@
+F-10 - 500 on a missing notice id returns the stack trace (card INP-5)
+
+GET /api/notices/999 -> HTTP/1.1 500 Internal Server Error
+Body, first lines:
+  TypeError: Cannot read properties of undefined (reading 'body')
+      at <lab-dir>/src/app.js:114:50
+      at Layer.handleRequest (<lab-dir>/node_modules/router/lib/layer.js:169:33)
+      at next (<lab-dir>/node_modules/router/lib/route.js:163:13)

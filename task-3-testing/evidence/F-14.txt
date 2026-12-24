@@ -1,0 +1,5 @@
+F-14 - no limit on failed logins (card AUTH-2)
+
+Account fatima.shaikh@vidyanta.example, 10 wrong passwords by hand:
+  statuses: 401, 401, 401, 401, 401, 401, 401, 401, 401, 401
+11th attempt with the right password: HTTP/1.1 302 Found (302 to / = logged in)

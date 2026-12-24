@@ -1,0 +1,4 @@
+F-05 - /api/users/:id returns any account to a student (card ACC-1)
+
+Request: GET /api/users/1 with student rohan.das cookie (id 3)
+Answer (masked): {"id": 1, "name": "Portal Admin", "email": "admi***@***", "role": "admin", "phone": "+91 01234 500**"}

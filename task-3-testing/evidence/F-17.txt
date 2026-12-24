@@ -1,0 +1,16 @@
+F-17 - missing security headers and framework banner (card HDR-1)
+
+GET / -> HTTP/1.1 200 OK
+Headers sent:
+  X-Powered-By: Express
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Credentials: true
+  Content-Type: text/html; charset=utf-8
+  Content-Length: 991
+  ETag: W/"3df-aSphp5YpOCJSH3PFTCTei0PVIc4"
+  Date: Thu, 24 Dec 2026 00:13:58 GMT
+  Connection: keep-alive
+  Keep-Alive: timeout=5
+
+Missing: Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Cache-Control.
+Present: X-Powered-By: Express.

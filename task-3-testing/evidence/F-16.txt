@@ -1,0 +1,5 @@
+F-16 - session cookie has no HttpOnly, SameSite or expiry (card AUTH-4)
+
+POST /login response header:
+  Set-Cookie: session=cm9o...ZS5l; Path=/
+Expected: HttpOnly; SameSite=Lax; Max-Age set. None present.

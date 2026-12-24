@@ -1,0 +1,315 @@
+✖ F-01: a hand-made cookie for another account is not accepted (99.091512ms)
+✖ F-02: /files refuses names that leave the uploads folder (23.325623ms)
+✖ F-03: PATCH /api/profile does not let a student change their role (49.047334ms)
+✖ F-04: a student cannot download the admin export (13.875434ms)
+✖ F-05: /api/users/:id does not return another account to a student (12.801161ms)
+✖ F-06: comment text is escaped when it is shown (26.196625ms)
+✖ F-07: /search escapes the q parameter (21.866449ms)
+✖ F-08: a notice cannot carry a javascript: link (14.689147ms)
+✖ F-09: /debug/config is not exposed (8.836156ms)
+✖ F-10: a missing notice id gives a short 404 without a stack trace (8.090376ms)
+✖ F-11: CORS does not echo an arbitrary Origin with credentials (9.685178ms)
+✖ F-12: /go only redirects to local paths (9.745484ms)
+✖ F-13: login says the same thing for an unknown email and a wrong password (9.218112ms)
+✖ F-14: failed logins are limited (14.520724ms)
+✖ F-15: the documented default admin password no longer works (15.636426ms)
+✖ F-16: the session cookie is HttpOnly and SameSite (6.887605ms)
+✖ F-17: responses carry the security headers and no framework banner (8.385823ms)
+✖ F-18: the server log never contains the submitted password (6.721016ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 0
+ℹ fail 18
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 568.137438
+
+✖ failing tests:
+
+test at test/proofs.test.js:44:1
+✖ F-01: a hand-made cookie for another account is not accepted (99.091512ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 401
+  
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:48:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:51:1
+✖ F-02: /files refuses names that leave the uploads folder (23.325623ms)
+  AssertionError [ERR_ASSERTION]: expected 400 or 404, got 200
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:54:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:57:1
+✖ F-03: PATCH /api/profile does not let a student change their role (49.047334ms)
+  TypeError [Error]: res.text is not a function
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:61:37)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/proofs.test.js:65:1
+✖ F-04: a student cannot download the admin export (13.875434ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:69:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:72:1
+✖ F-05: /api/users/:id does not return another account to a student (12.801161ms)
+  AssertionError [ERR_ASSERTION]: expected 403 or 404, got 200
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:76:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:79:1
+✖ F-06: comment text is escaped when it is shown (26.196625ms)
+  AssertionError [ERR_ASSERTION]: raw <b> marker appeared in the page
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:84:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:88:1
+✖ F-07: /search escapes the q parameter (21.866449ms)
+  AssertionError [ERR_ASSERTION]: raw marker reflected
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:91:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:95:1
+✖ F-08: a notice cannot carry a javascript: link (14.689147ms)
+  AssertionError [ERR_ASSERTION]: javascript: link rendered
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:101:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:104:1
+✖ F-09: /debug/config is not exposed (8.836156ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:107:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:110:1
+✖ F-10: a missing notice id gives a short 404 without a stack trace (8.090376ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 404
+  
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:113:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:117:1
+✖ F-11: CORS does not echo an arbitrary Origin with credentials (9.685178ms)
+  AssertionError [ERR_ASSERTION]: echoed origin https://example.org with credentials true
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:123:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:126:1
+✖ F-12: /go only redirects to local paths (9.745484ms)
+  AssertionError [ERR_ASSERTION]: external redirect: https://example.com
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:129:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:132:1
+✖ F-13: login says the same thing for an unknown email and a wrong password (9.218112ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"error":"No account with that email."}'
+  - '{"error":"Wrong password."}'
+               ^
+  
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:137:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"error":"No account with that email."}',
+    expected: '{"error":"Wrong password."}',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:140:1
+✖ F-14: failed logins are limited (14.520724ms)
+  AssertionError [ERR_ASSERTION]: no 429/423 after six failed attempts
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:147:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:150:1
+✖ F-15: the documented default admin password no longer works (15.636426ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 401
+  
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:154:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:157:1
+✖ F-16: the session cookie is HttpOnly and SameSite (6.887605ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /;\s*HttpOnly/i. Input:
+  
+  'session=c3R1ZGVudC50ZXN0QGV4YW1wbGUuY29t; Path=/'
+  
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:163:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'session=c3R1ZGVudC50ZXN0QGV4YW1wbGUuY29t; Path=/',
+    expected: /;\s*HttpOnly/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:167:1
+✖ F-17: responses carry the security headers and no framework banner (8.385823ms)
+  AssertionError [ERR_ASSERTION]: no CSP
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:170:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:177:1
+✖ F-18: the server log never contains the submitted password (6.721016ms)
+  AssertionError [ERR_ASSERTION]: password appears in the log
+      at TestContext.<anonymous> (/root/edvyro/repo/practice-target/test/proofs.test.js:182:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

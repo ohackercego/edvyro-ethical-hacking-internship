@@ -1,0 +1,7 @@
+F-04 - GET /admin/export has no role check (card ACC-2)
+
+Request: GET /admin/export with a student cookie
+Status: 200, text/csv, 4 user rows
+First two rows (masked here):
+  id,name,email,role,phone
+  1,Portal Admin,admi***@***,admin,+91 01234 500**

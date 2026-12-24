@@ -1,0 +1,6 @@
+F-18 - the server log writes the submitted password (card LOG-1)
+
+Line printed by the server after a login attempt:
+  login attempt { email: 'rohan.das@vidyanta.example', password: '<redacted>' }
+Source: src/app.js line 89: log('login attempt', req.body).
+No structured event for success or failure, and no user id in the line.

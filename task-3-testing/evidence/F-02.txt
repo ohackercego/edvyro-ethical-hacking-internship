@@ -1,0 +1,10 @@
+F-02 - /files name parameter leaves the uploads folder (card INP-3)
+
+$ curl -s "http://127.0.0.1:4871/files?name=../package.json"
+{
+  "name": "vidyanta-notice-board",
+  "version": "0.4.0",
+  "private": true,
+  "description": "EdVyro practice target: a small notice board with security weaknesses planted on purpose. Run it only on your own computer.",
+
+Only a file from my own project copy was requested. No system file was read.

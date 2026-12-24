@@ -1,0 +1,4 @@
+F-07 - /search reflects q unescaped (card INP-1)
+
+$ curl -s 'http://127.0.0.1:4871/search?q=<b>edvyro-test</b>'
+Page HTML contains: 0 result(s) for <b><b>edvyro-test</b></b></p>

@@ -1,0 +1,5 @@
+F-15 - default admin password in the seed data (card AUTH-3)
+
+src/data.js line 6: { email: 'admin@vidyanta.example', name: 'Portal Admin', role: 'admin', password: 'admin123', ... }
+One login with the documented default: POST /login -> HTTP/1.1 200 OK {"id":1,"name":"Portal Admin","role":"admin"}
+(The password is shown here because it is the public seed value of the practice target, not a real credential.)

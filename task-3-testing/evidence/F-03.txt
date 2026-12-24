@@ -1,0 +1,7 @@
+F-03 - PATCH /api/profile accepts role (card ACC-3)
+
+Request: PATCH /api/profile as student rohan.das, body {"role":"admin","phone":"0000000000"}
+Answer:  {"id":3,"name":"Rohan Das","role":"admin","phone":"0000000000"}
+Then GET /api/me -> {"id":3,"name":"Rohan Das","email":"rohan.das@vidyanta.example","role":"admin"}
+
+The target was restarted right after this test, so the seeded student is a student again.
