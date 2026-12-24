@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const express = require('express');
 const seed = require('./data');
 const views = require('./views');
@@ -33,11 +34,25 @@ function createApp(options = {}) {
     next();
   });
 
-  function currentUser(req) {
+  // Session ids are random and live on the server; the cookie carries only the id.
+  const sessions = new Map();
+  const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
+
+  function sessionIdFrom(req) {
     const cookie = (req.headers.cookie || '').split(';').map((c) => c.trim()).find((c) => c.startsWith('session='));
-    if (!cookie) return null;
-    const email = Buffer.from(decodeURIComponent(cookie.slice('session='.length)), 'base64').toString('utf8');
-    return db.users.find((u) => u.email === email) || null;
+    return cookie ? decodeURIComponent(cookie.slice('session='.length)) : null;
+  }
+
+  function currentUser(req) {
+    const id = sessionIdFrom(req);
+    if (!id) return null;
+    const session = sessions.get(id);
+    if (!session) return null;
+    if (session.expires < Date.now()) {
+      sessions.delete(id);
+      return null;
+    }
+    return db.users.find((u) => u.id === session.userId) || null;
   }
 
   function requireLogin(req, res, next) {
@@ -95,11 +110,15 @@ function createApp(options = {}) {
     const user = db.users.find((u) => u.email === email);
     if (!user) return fail('No account with that email.');
     if (user.password !== password) return fail('Wrong password.');
-    res.cookie('session', Buffer.from(user.email).toString('base64'));
+    const id = crypto.randomBytes(32).toString('hex');
+    sessions.set(id, { userId: user.id, expires: Date.now() + SESSION_TTL_MS });
+    res.cookie('session', id);
     return wantsJson ? res.json({ id: user.id, name: user.name, role: user.role }) : res.redirect('/');
   });
 
   app.get('/logout', (req, res) => {
+    const id = sessionIdFrom(req);
+    if (id) sessions.delete(id);
     res.clearCookie('session');
     res.redirect('/');
   });
