@@ -93,16 +93,30 @@ function createApp(options = {}) {
 
   app.get('/login', (req, res) => res.send(views.login('', currentUser(req))));
 
+  const failedLogins = new Map();
+  const MAX_FAILURES = 5;
+  const FAILURE_WINDOW_MS = 15 * 60 * 1000;
+
   app.post('/login', (req, res) => {
     log('login attempt', req.body);
     const { email, password } = req.body;
     const wantsJson = req.is('application/json');
-    const fail = (message) => (wantsJson
-      ? res.status(401).json({ error: message })
-      : res.status(401).send(views.login(message, null)));
+    const throttleKey = String(email || '').toLowerCase() + '|' + (req.ip || '');
+    const record = failedLogins.get(throttleKey);
+    if (record && record.count >= MAX_FAILURES && record.until > Date.now()) {
+      return res.status(429).json({ error: 'Too many failed attempts. Try again in a few minutes.' });
+    }
+    const fail = (message) => {
+      const current = failedLogins.get(throttleKey) || { count: 0, until: 0 };
+      current.count += 1;
+      current.until = Date.now() + FAILURE_WINDOW_MS;
+      failedLogins.set(throttleKey, current);
+      return wantsJson ? res.status(401).json({ error: message }) : res.status(401).send(views.login(message, null));
+    };
     // One message for both cases, so the answer cannot be used to find accounts.
     const user = db.users.find((u) => u.email === email);
     if (!user || user.password !== password) return fail('Invalid email or password.');
+    failedLogins.delete(throttleKey);
     const id = crypto.randomBytes(32).toString('hex');
     sessions.set(id, { userId: user.id, expires: Date.now() + SESSION_TTL_MS });
     res.cookie('session', id);
