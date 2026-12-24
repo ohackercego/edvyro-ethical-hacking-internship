@@ -45,7 +45,7 @@ exports.notice = (notice, comments, users, user) => {
 <section><h2>Comments</h2><ul class="comments">${items || '<li>No comments yet.</li>'}</ul>${form}</section>`, user);
 };
 
-exports.search = (q, results, user) => page('Search', `<h1>Search</h1><p>${results.length} result(s) for <b>${q}</b></p>${list(results)}`, user);
+exports.search = (q, results, user) => page('Search', `<h1>Search</h1><p>${results.length} result(s) for <b>${esc(q)}</b></p>${list(results)}`, user);
 
 exports.login = (message, user) => page('Log in', `<h1>Log in</h1>${message ? `<p class="error">${esc(message)}</p>` : ''}
 <form method="post" action="/login"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username">
