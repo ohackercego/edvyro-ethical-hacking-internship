@@ -122,7 +122,7 @@ function createApp(options = {}) {
     failedLogins.delete(throttleKey);
     const id = crypto.randomBytes(32).toString('hex');
     sessions.set(id, { userId: user.id, expires: Date.now() + SESSION_TTL_MS });
-    res.cookie('session', id);
+    res.cookie('session', id, { httpOnly: true, sameSite: 'lax', maxAge: SESSION_TTL_MS, secure: req.secure });
     return wantsJson ? res.json({ id: user.id, name: user.name, role: user.role }) : res.redirect('/');
   });
 
